@@ -1,0 +1,18 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/splash",
+    "pages/home",
+    "pages/login",
+    "pages/cart",
+    "pages/order",
+    "pages/orderDetail",
+    "pages/mine",
+    "pages/address",
+    "pages/addressEdit",
+    "pages/personalInfo",
+    "pages/feedbackIndex",
+    "pages/feedbackSubmit",
+    "pages/feedbackList"
+  ]
+}
