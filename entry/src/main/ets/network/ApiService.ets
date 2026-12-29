@@ -79,8 +79,6 @@ export class ApiService {
   }
 
   private async request<T>(method: http.RequestMethod, url: string, data?: Object): Promise<T> {
-    let httpRequest = this.createHttp();
-
     let header: HttpHeader = {
       'Content-Type': 'application/json',
       'Authorization': this.token ? 'Bearer ' + this.token : undefined
@@ -103,7 +101,8 @@ export class ApiService {
       readTimeout: TIMEOUT
     };
 
-    return new Promise((resolve, reject) => {
+    const httpRequest: http.HttpRequest = this.createHttp();
+    return new Promise<T>((resolve, reject) => {
       httpRequest.request(fullUrl, options, (err: object | undefined, result: http.HttpResponse) => {
         if (err) {
           hilog.error(0x0000, TAG, '请求失败! URL: %{public}s', fullUrl);
@@ -125,6 +124,8 @@ export class ApiService {
           reject(new Error(`Request failed with code: ${result.responseCode}`));
         }
       });
+    }).finally(() => {
+      httpRequest.destroy();
     });
   }
 
